@@ -10,7 +10,9 @@ export function LoginPage() {
         <form className="grid gap-3" onSubmit={(e) => e.preventDefault()}>
           <Input label="Email" name="email" type="email" placeholder="tu@email.com" autoComplete="email" />
           <Input label="Contraseña" name="password" type="password" placeholder="••••••••" autoComplete="current-password" />
-          <Button type="submit">Entrar</Button>
+          <Button type="submit" disabled title="La autenticación real se conecta en E2">
+            Entrar
+          </Button>
         </form>
         <div className="mt-4 flex justify-between text-sm">
           <Link className="text-indigo-600 hover:underline" to="/forgot-password">

@@ -21,6 +21,7 @@ Single-user first, designed with per-user isolation so it can evolve to multi-us
 - Tailwind CSS v4
 - React Router
 - pnpm
+- Playwright (`@playwright/test`, Chromium) for visual/functional tests
 
 Planned (not integrated yet): AWS Amplify Gen 3, managed PostgreSQL, Better Auth, PostgREST-compatible Data API. See roadmap.
 
@@ -50,6 +51,31 @@ pnpm build
 pnpm preview
 ```
 
+## Run tests
+
+Visual/functional tests with Playwright (Chromium, local Vite server):
+
+```powershell
+pnpm test:e2e
+```
+
+First time only, install the browser:
+
+```powershell
+pnpm exec playwright install chromium
+```
+
+What the suite checks: all 11 routes load on 5 viewports (1440×900,
+1280×800, 768×1024, 390×844, 360×800) with no JS errors, full-page
+screenshots, mobile/tablet navigation across all 7 sections, no horizontal
+scroll at 360px, disabled CTAs without backend, and keyboard skip-link.
+Screenshots, traces (`test-results/`) and HTML report (`playwright-report/`)
+are git-ignored. Debug a single file with:
+
+```powershell
+pnpm exec playwright test e2e/navigation.spec.ts
+```
+
 Environment (planned for E2, no real values yet):
 
 ```powershell
@@ -68,6 +94,9 @@ src/
   shared/components/  Button, Input, Select, Card, EmptyState, LoadingState, ErrorState
   lib/            backend interface + local stub client, helpers
   styles/         Tailwind entry + theme
+e2e/              Playwright specs (routes per viewport, navigation/a11y) —
+                  screenshots are generated and git-ignored
+playwright.config.ts  Chromium only, local Vite webServer, trace on failure
 ```
 
 Components never import a backend SDK directly. They will use the `BackendClient` interface in `src/lib/backend.ts`.

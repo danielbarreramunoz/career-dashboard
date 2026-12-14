@@ -8,7 +8,11 @@ export function ApplicationsPage() {
     <Card
       title="Postulaciones"
       description="Empresas, cargos y seguimiento por estado."
-      action={<Button size="sm">Nueva postulación</Button>}
+      action={
+        <Button size="sm" disabled title="Disponible en una próxima entrega (E2)">
+          Nueva postulación
+        </Button>
+      }
     >
       <EmptyState
         title="Sin postulaciones"
@@ -19,6 +23,7 @@ export function ApplicationsPage() {
           </Button>
         }
       />
+      <p className="mt-3 text-xs text-slate-400">El registro de postulaciones estará disponible en E2.</p>
     </Card>
   );
 }
