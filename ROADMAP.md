@@ -23,9 +23,9 @@ Reconocimiento (E0.1/E0.2), validación Amplify Gen 3 en `us-east-2` con plan Ba
 | E2.5 | Docs permanentes + diseño SQL MVP | Hecho |
 | E2.6.1 | Preparación y auditoría de migración (diseño + plan, sin ejecutar) | Hecho |
 | E2.6.2 | Aplicar migración 001 + usuarios locales + 18 casos Data API | Completada (18/18, solo local) |
-| E2.7 | Cableado Data API de lectura en el frontend (`VITE_*` + `BackendClient` real) | Siguiente (requiere autorización) |
+| E2.7 | Frontend conectado al backend local: adaptador real, login/sesión + sync cross-tab, rutas protegidas, objetivos + tareas (CRUD) + tiempo con RLS, E2E 125/125 | Completada (E2.7.3 adaptador · E2.7.4 login/sesión/RequireAuth · E2.7.5 auditoría · E2.7.6 tareas lectura/creación · E2.7.7 tareas edición/eliminación · E2.7.8 tiempo · E2.7.9 auditoría integral, pendiente publicar) |
 
-No se marca etapa como completada solo por existir diseño: E2 cierra cuando el MVP laboral lea/escriba contra el backend local con RLS verde. E2.6.1 no ejecuta nada: `migrations/` sigue vacía y E2.6 sigue sin implementar.
+No se marca etapa como completada solo por existir diseño: E2 cierra cuando el MVP laboral lea/escriba contra el backend local con RLS verde. Migración 001 existe en `migrations/` y está aplicada (`amplify.migrations` la registra como `applied`).
 
 ## E3 — MVP laboral (según §7 MASTER_PLAN)
 

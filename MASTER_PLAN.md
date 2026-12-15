@@ -24,7 +24,7 @@ Dashboard · Rutina y tareas (+registro de tiempo) · Búsqueda laboral y postul
 
 ## 5. Stack
 
-React + Vite + TypeScript · Tailwind CSS v4 · React Router · pnpm · Vitest/Playwright (previsto) · AWS Amplify Gen 3 + PostgreSQL 17 gestionado + Better Auth + Data API PostgREST. Sin Next.js, sin Amplify Gen 2, sin NestJS inicial.
+React + Vite + TypeScript · Tailwind CSS v4 · React Router · pnpm · Pruebas unitarias Node (`node --test`) + Playwright E2E · AWS Amplify Gen 3 + PostgreSQL 17 gestionado + Better Auth + Data API PostgREST. Sin Next.js, sin Amplify Gen 2, sin NestJS inicial.
 
 ## 6. Arquitectura
 

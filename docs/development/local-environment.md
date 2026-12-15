@@ -26,3 +26,5 @@ Levanta: gateway `localhost:3001`, PG `localhost:5432`, consola `localhost:54323
 - `local init`/`backend add` solo escriben archivos; `run` necesita daemon + red la primera vez (imagen ECR Public, luego offline ≤7 días).
 - `psql`/`pg_dump` corren dentro de la imagen; no instalar Postgres nativo.
 - No commitear `.secrets/`, `amplify.local.json`, `.env`, `test-results/`, `playwright-report/`, `e2e/screenshots/`.
+- El dev server escucha en IPv6 `::1`: usar `http://localhost:5173` (no `127.0.0.1`, que rechaza la conexión) en `baseURL` y `webServer.url` de Playwright para que `reuseExistingServer` reutilice el servidor del runner en vez de chocar con el lock de Vite.
+- Los tests E2E que requieren sesión leen `E2E_TEST_EMAIL/PASSWORD` (+`_B_` para el usuario B) del entorno: nunca viven en el repo. Sin ellas, esos tests se omiten con motivo explícito.
