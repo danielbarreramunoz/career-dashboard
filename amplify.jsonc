@@ -1,0 +1,20 @@
+{
+  "name": "career-dashboard",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "pnpm install --frozen-lockfile",
+    "build": "pnpm build",
+    "output_directory": "dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "career-dashboard",
+      "emailAndPassword": {
+        "enabled": true
+      }
+    }
+  }
+}
