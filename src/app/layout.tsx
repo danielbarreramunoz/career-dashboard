@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { DEFAULT_OBJECTIVES } from "../lib/objectives";
 import { Select } from "../shared/components/Select";
+import { useAuth } from "../lib/authContext.tsx";
 
 const NAV = [
   { to: "/", label: "Dashboard", end: true },
@@ -37,6 +38,7 @@ export function AppLayout() {
   const basePath = `/${location.pathname.split("/")[1] ?? ""}`;
   const title = TITLES[basePath] ?? TITLES[location.pathname] ?? "Career Dashboard";
   const [objective, setObjective] = useState(DEFAULT_OBJECTIVES[0].id);
+  const { status, session, signOut } = useAuth();
 
   return (
     <div className="min-h-full lg:flex">
@@ -65,18 +67,34 @@ export function AppLayout() {
         <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <h1 className="text-lg font-semibold text-slate-900">{title}</h1>
-            <div className="w-32 sm:w-44">
-              <Select
-                aria-label="Objetivo activo"
-                value={objective}
-                onChange={(e) => setObjective(e.target.value)}
-              >
-                {DEFAULT_OBJECTIVES.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.title}
-                  </option>
-                ))}
-              </Select>
+            <div className="flex items-center gap-3">
+              {status === "authenticated" && session ? (
+                <>
+                  <span className="hidden max-w-40 truncate text-xs text-slate-500 sm:block">
+                    {session.email ?? "Sesión iniciada"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void signOut()}
+                    className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                  >
+                    Salir
+                  </button>
+                </>
+              ) : null}
+              <div className="w-32 sm:w-44">
+                <Select
+                  aria-label="Objetivo activo"
+                  value={objective}
+                  onChange={(e) => setObjective(e.target.value)}
+                >
+                  {DEFAULT_OBJECTIVES.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.title}
+                    </option>
+                  ))}
+                </Select>
+              </div>
             </div>
           </div>
         </header>

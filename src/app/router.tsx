@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import { AppLayout } from "./layout";
+import { RequireAuth } from "./RequireAuth";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { TasksPage } from "../features/tasks/TasksPage";
 import { ApplicationsPage } from "../features/applications/ApplicationsPage";
@@ -18,7 +19,11 @@ export const router = createBrowserRouter([
   { path: "/reset-password", element: <ResetPasswordPage /> },
   {
     path: "/",
-    element: <AppLayout />,
+    element: (
+      <RequireAuth>
+        <AppLayout />
+      </RequireAuth>
+    ),
     children: [
       { index: true, element: <DashboardPage /> },
       { path: "tareas", element: <TasksPage /> },
