@@ -1,18 +1,10 @@
 import { useMemo } from "react";
 import type { BackendClient, BackendResult, Session } from "./backend";
+import { getBackendConfigStatus } from "./amplifyBackendClient.ts";
 
-const backendUrl = import.meta.env.VITE_AMPLIFY_BACKEND_URL as string | undefined;
-const publishableKey = import.meta.env
-  .VITE_AMPLIFY_BACKEND_PUBLISHABLE_KEY as string | undefined;
+export { getBackendConfigStatus };
 
-export function getBackendConfigStatus() {
-  return {
-    configured: Boolean(backendUrl && publishableKey),
-    backendUrl: backendUrl ?? null,
-  };
-}
-
-/** Cliente local E1: sin red, devuelve vacío. Se sustituye en E2. */
+/** Cliente local E1: sin red, devuelve vacío. Se conserva como doble offline; el real vive en `amplifyBackendClient.ts`. */
 export function createLocalBackendClient(): BackendClient {
   const empty = <T>(data: T): BackendResult<T> => ({ data, error: null });
 
@@ -20,8 +12,17 @@ export function createLocalBackendClient(): BackendClient {
     async getSession(): Promise<BackendResult<Session>> {
       return empty(null);
     },
+    async signIn(): Promise<BackendResult<Session>> {
+      return {
+        data: null,
+        error: { code: "AUTH_UNAVAILABLE", message: "Autenticación no disponible en modo local." },
+      };
+    },
     async signOut() {
       return empty(undefined);
+    },
+    subscribeSessionChange(_listener: (hasSession: boolean) => void): () => void {
+      return () => undefined;
     },
     async list() {
       return empty([]);

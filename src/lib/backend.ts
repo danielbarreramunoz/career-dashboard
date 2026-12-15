@@ -30,7 +30,14 @@ export type Session = {
  */
 export interface BackendClient {
   getSession(): Promise<BackendResult<Session>>;
+  signIn(email: string, password: string): Promise<BackendResult<Session>>;
   signOut(): Promise<BackendResult<void>>;
+  /**
+   * Suscribe cambios de sesión del SDK (incluido cross-tab: login/logout
+   * en otra pestaña). El listener recibe si hay sesión; devuelve
+   * la función para cancelar. Nunca se invoca al suscribir.
+   */
+  subscribeSessionChange(listener: (hasSession: boolean) => void): () => void;
   list<T>(table: string, params?: BackendListParams): Promise<BackendResult<T[]>>;
   getById<T>(table: string, id: string | number): Promise<BackendResult<T>>;
   insert<T>(table: string, values: Record<string, unknown>): Promise<BackendResult<T>>;
